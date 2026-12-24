@@ -56,37 +56,6 @@ Output ONLY the single commit line. No quotes, backticks, or explanation.' -- "$
   esac
 }
 
-gcommit() {
-  local current_branch=$(git symbolic-ref --short HEAD)
-
-  if [ "$current_branch" = "main" ]; then
-    echo "Error: You are already on main!"
-    return 1
-  fi
-
-  local commit_msg="$1"
-  if [ -z "$commit_msg" ]; then
-    echo "Usage: gcommit \"your message\""
-    return 1
-  fi
-
-  echo "Merging $current_branch into main with squash..."
-
-  git checkout main && git pull origin main
-  git merge --squash "$current_branch"
-
-  git commit -m "$commit_msg"
-  git push
-
-  echo "Cleaning up $current_branch..."
-  git branch -D "$current_branch"
-  git push origin --delete "$current_branch"
-
-  git checkout -b dev
-  git push
-  echo "Done! Homelab updated."
-}
-
 function display_kube_context {
   local ctx ns
   ctx="$(kubectl config current-context 2> /dev/null)"
