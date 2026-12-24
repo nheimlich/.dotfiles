@@ -2,6 +2,8 @@ background-opacity = 0.9
 background-opacity-cells = false
 
 macos-titlebar-style = tabs
+macos-option-as-alt = true
+copy-on-select = clipboard
 
 bell-features = no-system,no-audio,no-border,no-attention,no-title
 

@@ -6,7 +6,6 @@ eval "$(starship init zsh)"
 
 ### HOMEBREW SETTINGS ###
 export HOMEBREW_BUNDLE_FILE_GLOBAL="${HOME}/.Brewfile"
-export HOMEBREW_NO_INSTALL_CLEANUP=1
 export HOMEBREW_NO_ENV_HINTS=1
 export EDITOR="nvim"
 export VISUAL="nvim"

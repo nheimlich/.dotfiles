@@ -32,8 +32,15 @@ unset -f _cached_source
 unset _comp_cache
 
 ### NVM ###
-[[ -s "${NVM_DIR}/nvm.sh" ]] && \. "${NVM_DIR}/nvm.sh"
-[[ -s "${NVM_DIR}/bash_completion" ]] && \. "${NVM_DIR}/bash_completion"
+_nvm_load() {
+  unset -f nvm node npm npx _nvm_load
+  [[ -s "${NVM_DIR}/nvm.sh" ]] && . "${NVM_DIR}/nvm.sh"
+  [[ -s "${NVM_DIR}/bash_completion" ]] && . "${NVM_DIR}/bash_completion"
+}
+for _cmd in nvm node npm npx; do
+  eval "${_cmd}() { _nvm_load; ${_cmd} \"\$@\"; }"
+done
+unset _cmd
 
 bindkey '^[[1;3C' forward-word
 bindkey '^[[1;3D' backward-word
