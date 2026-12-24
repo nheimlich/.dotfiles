@@ -34,6 +34,9 @@ set hlsearch                     " Highlight search results
 
 filetype plugin indent on        " Enable auto-indentation
 
+nnoremap <C-Right> :tabnext<CR>
+nnoremap <C-Left> :tabprevious<CR>
+
 call plug#begin()
 
 " List your plugins here
