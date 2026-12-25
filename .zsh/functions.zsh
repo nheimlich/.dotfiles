@@ -26,19 +26,19 @@ gc() {
 
   local stat diff prompt msg choice
   stat="$("${g[@]}" diff --cached --stat)"
-  diff="$("${g[@]}" diff --cached -U2 | head -c 8000)"
-  prompt="Files:
+  diff="$("${g[@]}" diff --cached -U1 | awk '/^diff --git /{n=0; print; next} {if(n++<18) print}' | head -c 7000)"
+  prompt="Summary of ALL changed files:
 ${stat}
 
-Diff:
+Sampled diff per file:
 ${diff}"
 
   msg="$(fm respond --model system --no-stream --greedy -i 'Follow Conventional Commits v1.0.0 strictly.
 Format: <type>(<scope>): <description>
 Types: feat, fix, refactor, perf, docs, style, test, build, ci, chore.
 Rules:
-- scope: short lowercase noun identifying the changed component
-- description: lowercase imperative mood, concise, max 72 chars total
+- scope: short lowercase noun covering ALL changed files (if multiple areas changed, use a broad scope like dotfiles, config, infra, or repo)
+- description: lowercase imperative mood, 4-8 words, STRICTLY <= 72 chars total
 - add ! before : only for breaking changes
 - no trailing period or exclamation mark
 Example: fix(dns): allow local subnet rebinding
