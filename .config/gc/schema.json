@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": ["feat", "fix", "refactor", "perf", "docs", "style", "test", "build", "ci", "chore"],
+      "description": "Conventional Commit type"
+    },
+    "scope": {
+      "type": "string",
+      "description": "Single short lowercase noun for the shared area (e.g. scripts, velero, otel, cilium, dns, repo)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Concise readable lowercase English summary (4-8 words, imperative mood, no trailing period, do NOT list every file)"
+    }
+  },
+  "required": ["type", "scope", "description"]
+}
